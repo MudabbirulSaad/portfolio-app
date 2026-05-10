@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "check:content": "node scripts/content-integrity-check.mjs"
+    "check:content": "node scripts/content-integrity-check.mjs",
+    "check:behavior": "node scripts/rendering-behavior-check.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.14.0",
