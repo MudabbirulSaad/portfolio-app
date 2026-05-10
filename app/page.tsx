@@ -2,7 +2,12 @@ import { portfolioData } from "@/lib/portfolio-data";
 import { SiteHeader } from "@/components/site-header";
 import { Code, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import type { ExperienceEntry, Project, SkillGroup } from "@/lib/portfolio-data";
+import type {
+  EducationEntry,
+  ExperienceEntry,
+  Project,
+  SkillGroup,
+} from "@/lib/portfolio-data";
 
 const actionClassNames = {
   primary:
@@ -13,16 +18,88 @@ const actionClassNames = {
 
 const shellSections = [
   {
-    id: "education",
-    title: "Education",
-    description: "Education details will be presented here.",
-  },
-  {
     id: "contact",
     title: "Contact",
     description: "Direct contact links will be presented here.",
   },
 ] as const;
+
+function EducationCard({ entry }: { entry: EducationEntry }) {
+  return (
+    <article className="grid gap-6 border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+          {entry.institution}
+        </p>
+        <h3 className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]">
+          {entry.degree}
+        </h3>
+        <p className="mt-3 text-base leading-7 text-[var(--muted)]">
+          Expected graduation:{" "}
+          <span className="font-semibold text-[var(--foreground)]">
+            {entry.expectedGraduation}
+          </span>
+        </p>
+
+        <ul className="mt-6 grid gap-3 text-sm leading-6 text-[var(--muted)]">
+          {entry.highlights.map((highlight) => (
+            <li key={highlight} className="border-l-2 border-[var(--border)] pl-3">
+              {highlight}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="border border-[var(--border)] bg-[var(--background)] p-4">
+        <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+          AI Core Results
+        </h4>
+        <dl className="mt-4 grid gap-3">
+          {entry.aiCoreUnits.map((unit) => (
+            <div key={unit.label}>
+              <dt className="text-sm font-medium text-[var(--foreground)]">
+                {unit.label}
+              </dt>
+              <dd className="mt-1 text-sm text-[var(--muted)]">{unit.result}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
+
+function EducationSection() {
+  return (
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
+        <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          Education
+        </p>
+        <h2
+          id="education-heading"
+          className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+        >
+          Computer Science Foundation
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+          Current software development degree work with concise AI/ML coursework
+          evidence and completed Distinction / High Distinction results.
+        </p>
+
+        <div className="mt-8 grid gap-5">
+          {portfolioData.education.map((entry) => (
+            <EducationCard key={entry.institution} entry={entry} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ExperienceCard({
   entry,
@@ -422,6 +499,7 @@ export default function Home() {
         <SelectedProjectsSection />
         <SkillsSection />
         <ExperienceSection />
+        <EducationSection />
 
         {shellSections.map((section) => (
           <section

@@ -86,6 +86,10 @@ export type EducationEntry = {
   institution: string;
   degree: string;
   expectedGraduation: string;
+  aiCoreUnits: {
+    label: string;
+    result: "Distinction / High Distinction";
+  }[];
   highlights: string[];
 };
 
@@ -269,6 +273,16 @@ export const portfolioData = {
       institution: "Swinburne University of Technology",
       degree: "Bachelor of Computer Science in Software Development",
       expectedGraduation: "2027",
+      aiCoreUnits: [
+        {
+          label: "Applied sentiment analysis coursework",
+          result: "Distinction / High Distinction",
+        },
+        {
+          label: "Stock prediction machine learning coursework",
+          result: "Distinction / High Distinction",
+        },
+      ],
       highlights: [
         "Completed AI core units with Distinction / High Distinction results.",
         "Focused on software development with applied AI/ML coursework.",
