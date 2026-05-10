@@ -1,5 +1,8 @@
 import { portfolioData } from "@/lib/portfolio-data";
 import { SiteHeader } from "@/components/site-header";
+import { Code, ExternalLink } from "lucide-react";
+import Image from "next/image";
+import type { Project } from "@/lib/portfolio-data";
 
 const actionClassNames = {
   primary:
@@ -9,11 +12,6 @@ const actionClassNames = {
 } as const;
 
 const shellSections = [
-  {
-    id: "projects",
-    title: "Projects",
-    description: "Selected project evidence will be presented here.",
-  },
   {
     id: "skills",
     title: "Skills",
@@ -35,6 +33,165 @@ const shellSections = [
     description: "Direct contact links will be presented here.",
   },
 ] as const;
+
+function ProjectCard({ project }: { project: Project }) {
+  return (
+    <article className="grid gap-8 border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <div>
+        <div className="flex flex-wrap items-center gap-3">
+          <h3 className="text-2xl font-semibold tracking-normal text-[var(--foreground)]">
+            {project.title}
+          </h3>
+          {project.featured ? (
+            <span className="rounded-full border border-[var(--accent)] px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Featured
+            </span>
+          ) : null}
+        </div>
+
+        <p className="mt-3 text-lg font-medium leading-7 text-[var(--foreground)]">
+          {project.subtitle}
+        </p>
+        <p className="mt-4 max-w-3xl text-base leading-7 text-[var(--muted)]">
+          {project.description}
+        </p>
+
+        {project.metrics?.length ? (
+          <dl className="mt-6 grid gap-3 sm:grid-cols-2">
+            {project.metrics.map((metric) => (
+              <div
+                key={`${metric.label}-${metric.value}`}
+                className="border border-[var(--border)] bg-[var(--background)] px-4 py-3"
+              >
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+                  {metric.label}
+                </dt>
+                <dd className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        <div className="mt-7 grid gap-6 md:grid-cols-2">
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Stack
+            </h4>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {project.stack.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm font-medium text-[var(--foreground)]"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+              Architecture
+            </h4>
+            <ul className="mt-3 space-y-3 text-sm leading-6 text-[var(--muted)]">
+              {project.highlights.map((highlight) => (
+                <li
+                  key={highlight}
+                  className="border-l-2 border-[var(--border)] pl-3"
+                >
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {project.liveUrl || project.githubUrl ? (
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            {project.liveUrl ? (
+              <a
+                href={project.liveUrl}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--accent)] bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--background)] transition-colors hover:bg-transparent hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <ExternalLink aria-hidden="true" size={16} />
+                Visit OpenReels
+              </a>
+            ) : null}
+            {project.githubUrl ? (
+              <a
+                href={project.githubUrl}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-5 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Code aria-hidden="true" size={16} />
+                View GitHub repository
+              </a>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
+
+      {project.image ? (
+        <figure className="overflow-hidden border border-[var(--border)] bg-[var(--background)]">
+          <Image
+            src={project.image.src}
+            alt={project.image.alt}
+            width={project.image.width}
+            height={project.image.height}
+            className="aspect-[4/3] h-full w-full object-cover"
+          />
+        </figure>
+      ) : null}
+    </article>
+  );
+}
+
+function SelectedProjectsSection() {
+  const featuredProjects = portfolioData.projects.filter(
+    (project) => project.featured,
+  );
+  const otherProjects = portfolioData.projects.filter(
+    (project) => !project.featured,
+  );
+
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
+        <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          Projects
+        </p>
+        <h2
+          id="projects-heading"
+          className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+        >
+          Selected Projects
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+          Project evidence focused on shipped software, service boundaries,
+          infrastructure, and practical implementation decisions.
+        </p>
+
+        <div className="mt-8 grid gap-6">
+          {featuredProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+          {otherProjects.map((project) => (
+            <ProjectCard key={project.title} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const { hero } = portfolioData;
@@ -103,6 +260,8 @@ export default function Home() {
             </aside>
           </div>
         </section>
+
+        <SelectedProjectsSection />
 
         {shellSections.map((section) => (
           <section
