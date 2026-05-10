@@ -2,7 +2,7 @@ import { portfolioData } from "@/lib/portfolio-data";
 import { SiteHeader } from "@/components/site-header";
 import { Code, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import type { Project, SkillGroup } from "@/lib/portfolio-data";
+import type { ExperienceEntry, Project, SkillGroup } from "@/lib/portfolio-data";
 
 const actionClassNames = {
   primary:
@@ -12,11 +12,6 @@ const actionClassNames = {
 } as const;
 
 const shellSections = [
-  {
-    id: "experience",
-    title: "Experience",
-    description: "Project and applied coursework experience will be presented here.",
-  },
   {
     id: "education",
     title: "Education",
@@ -28,6 +23,105 @@ const shellSections = [
     description: "Direct contact links will be presented here.",
   },
 ] as const;
+
+function ExperienceCard({
+  entry,
+  index,
+}: {
+  entry: ExperienceEntry;
+  index: number;
+}) {
+  const headingId = `experience-entry-${index + 1}`;
+
+  return (
+    <article
+      aria-labelledby={headingId}
+      className="grid gap-6 border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6 lg:grid-cols-[14rem_minmax(0,1fr)]"
+    >
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+          {entry.timeframe}
+        </p>
+        <p className="mt-3 text-base font-semibold text-[var(--foreground)]">
+          {entry.organization}
+        </p>
+      </div>
+
+      <div>
+        <h3
+          id={headingId}
+          className="text-xl font-semibold tracking-normal text-[var(--foreground)]"
+        >
+          {entry.title}
+        </h3>
+        <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--muted)]">
+          {entry.summary}
+        </p>
+
+        <ul className="mt-5 grid gap-3 text-sm leading-6 text-[var(--muted)]">
+          {entry.highlights.map((highlight) => (
+            <li key={highlight} className="border-l-2 border-[var(--border)] pl-3">
+              {highlight}
+            </li>
+          ))}
+        </ul>
+
+        {entry.stack?.length ? (
+          <ul
+            className="mt-5 flex flex-wrap gap-2"
+            aria-label={`${entry.title} technologies and practices`}
+          >
+            {entry.stack.map((item) => (
+              <li
+                key={item}
+                className="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm font-medium text-[var(--foreground)]"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+function ExperienceSection() {
+  return (
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
+        <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          Experience
+        </p>
+        <h2
+          id="experience-heading"
+          className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+        >
+          Delivery and Applied AI Experience
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+          Practical evidence from production project ownership and applied AI
+          coursework, focused on software delivery, architecture,
+          infrastructure, and evaluated machine learning workflows.
+        </p>
+
+        <div className="mt-8 grid gap-5">
+          {portfolioData.experience.map((entry, index) => (
+            <ExperienceCard
+              key={`${entry.organization}-${entry.title}`}
+              entry={entry}
+              index={index}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function SkillGroupCard({ group, index }: { group: SkillGroup; index: number }) {
   return (
@@ -327,6 +421,7 @@ export default function Home() {
 
         <SelectedProjectsSection />
         <SkillsSection />
+        <ExperienceSection />
 
         {shellSections.map((section) => (
           <section
