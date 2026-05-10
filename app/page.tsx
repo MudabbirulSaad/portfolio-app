@@ -1,9 +1,10 @@
 import { portfolioData } from "@/lib/portfolio-data";
 import { SiteHeader } from "@/components/site-header";
-import { Code, ExternalLink } from "lucide-react";
+import { Code, ExternalLink, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import type {
   AboutContent,
+  ContactContent,
   EducationEntry,
   ExperienceEntry,
   Project,
@@ -17,13 +18,81 @@ const actionClassNames = {
     "border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)]",
 } as const;
 
-const shellSections = [
-  {
-    id: "contact",
-    title: "Contact",
-    description: "Direct contact links will be presented here.",
-  },
-] as const;
+function ContactSection({ contact }: { contact: ContactContent }) {
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_24rem] lg:px-8">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+            Contact
+          </p>
+          <h2
+            id="contact-heading"
+            className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+          >
+            Direct Contact Links
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+            {contact.intro}
+          </p>
+        </div>
+
+        <address className="not-italic">
+          <div className="grid gap-3">
+            {contact.links.map((link) => {
+              const Icon = link.href.startsWith("mailto:")
+                ? Mail
+                : link.href.includes("github.com")
+                  ? Code
+                  : ExternalLink;
+
+              return (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="group flex min-h-16 items-center gap-4 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-left shadow-sm transition-colors hover:border-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+                  target={link.href.startsWith("http") ? "_blank" : undefined}
+                  rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+                  aria-label={`${link.label}: ${link.value}`}
+                >
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] text-[var(--accent)] transition-colors group-hover:border-[var(--accent)]">
+                    <Icon aria-hidden="true" size={18} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-[var(--foreground)]">
+                      {link.label}
+                    </span>
+                    <span className="mt-1 block break-words text-sm leading-6 text-[var(--muted)]">
+                      {link.value}
+                    </span>
+                  </span>
+                </a>
+              );
+            })}
+
+            <div className="flex min-h-16 items-center gap-4 border border-[var(--border)] bg-[var(--surface)] px-4 py-3 shadow-sm">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] text-[var(--accent)]">
+                <MapPin aria-hidden="true" size={18} />
+              </span>
+              <span>
+                <span className="block text-sm font-semibold text-[var(--foreground)]">
+                  Location
+                </span>
+                <span className="mt-1 block text-sm leading-6 text-[var(--muted)]">
+                  {contact.location}
+                </span>
+              </span>
+            </div>
+          </div>
+        </address>
+      </div>
+    </section>
+  );
+}
 
 function EducationCard({ entry }: { entry: EducationEntry }) {
   return (
@@ -484,7 +553,7 @@ function SelectedProjectsSection() {
 }
 
 export default function Home() {
-  const { about, hero } = portfolioData;
+  const { about, contact, hero } = portfolioData;
 
   return (
     <>
@@ -556,30 +625,7 @@ export default function Home() {
         <ExperienceSection />
         <EducationSection />
         <AboutSection about={about} />
-
-        {shellSections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            aria-labelledby={`${section.id}-heading`}
-            className="scroll-mt-32 border-t border-[var(--border)]"
-          >
-            <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
-              <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
-                {section.title}
-              </p>
-              <h2
-                id={`${section.id}-heading`}
-                className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
-              >
-                {section.title}
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
-                {section.description}
-              </p>
-            </div>
-          </section>
-        ))}
+        <ContactSection contact={contact} />
       </main>
     </>
   );
