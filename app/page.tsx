@@ -3,6 +3,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Code, ExternalLink } from "lucide-react";
 import Image from "next/image";
 import type {
+  AboutContent,
   EducationEntry,
   ExperienceEntry,
   Project,
@@ -96,6 +97,60 @@ function EducationSection() {
             <EducationCard key={entry.institution} entry={entry} />
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function AboutSection({ about }: { about: AboutContent }) {
+  return (
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:px-8">
+        <div>
+          <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+            About
+          </p>
+          <h2
+            id="about-heading"
+            className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+          >
+            {about.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+            {about.intro}
+          </p>
+
+          <div className="mt-7 grid gap-4 text-base leading-7 text-[var(--muted)]">
+            {about.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </div>
+
+        <aside
+          aria-label="About evidence summary"
+          className="border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6"
+        >
+          <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
+            Hiring Evidence
+          </h3>
+          <dl className="mt-5 grid gap-5">
+            {about.evidence.map((item) => (
+              <div key={item.label}>
+                <dt className="text-sm font-semibold text-[var(--foreground)]">
+                  {item.label}
+                </dt>
+                <dd className="mt-2 text-sm leading-6 text-[var(--muted)]">
+                  {item.detail}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );
@@ -429,7 +484,7 @@ function SelectedProjectsSection() {
 }
 
 export default function Home() {
-  const { hero } = portfolioData;
+  const { about, hero } = portfolioData;
 
   return (
     <>
@@ -500,6 +555,7 @@ export default function Home() {
         <SkillsSection />
         <ExperienceSection />
         <EducationSection />
+        <AboutSection about={about} />
 
         {shellSections.map((section) => (
           <section

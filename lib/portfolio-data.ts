@@ -93,8 +93,16 @@ export type EducationEntry = {
   highlights: string[];
 };
 
+export type AboutEvidence = {
+  label: string;
+  detail: string;
+};
+
 export type AboutContent = {
+  title: string;
+  intro: string;
   paragraphs: string[];
+  evidence: AboutEvidence[];
 };
 
 export type ContactLink = {
@@ -290,10 +298,36 @@ export const portfolioData = {
     },
   ],
   about: {
+    title: "Evidence-Based Engineering Profile",
+    intro:
+      "Focused on practical software delivery, applied AI/ML, infrastructure exposure, and job-ready engineering habits.",
     paragraphs: [
-      "Mudabbirul is a software development student focused on full-stack applications, backend services, infrastructure, and applied AI/ML work.",
-      "His strongest project evidence is OpenReels, a production-deployed microservice video platform that demonstrates practical architecture, deployment, and integration experience.",
-      "He uses AI-assisted engineering as spec-driven and manually reviewed workflow support, with attention to implementation quality and test-aware iteration.",
+      "Mudabbirul is a software development student who builds full-stack applications, backend services, and applied AI/ML workflows with a practical focus on software delivery.",
+      "OpenReels is his strongest project evidence: a production-deployed microservice video platform covering service boundaries, realtime features, data storage, cloud media handling, moderation integration, and Nginx reverse proxy infrastructure.",
+      "His AI/ML experience is grounded in completed coursework and project workflows involving Python, preprocessing, model evaluation, sentiment analysis, stock prediction, and written reporting.",
+      "He uses AI-assisted coding as spec-driven, test-aware workflow support. Implementation decisions and code changes remain manually reviewed against the intended behavior before being treated as complete.",
+    ],
+    evidence: [
+      {
+        label: "Software development",
+        detail:
+          "TypeScript, React, Next.js, Node.js, Express, PostgreSQL, Redis, and RabbitMQ across application and backend work.",
+      },
+      {
+        label: "AI/ML practice",
+        detail:
+          "Python ML workflows with preprocessing, evaluation, sentiment analysis, stock prediction, and reporting evidence.",
+      },
+      {
+        label: "Infrastructure exposure",
+        detail:
+          "Deployment work involving Linux servers, Nginx reverse proxy setup, AWS S3, and AWS Rekognition integration.",
+      },
+      {
+        label: "Job readiness",
+        detail:
+          "Available for internship, part-time, graduate, and junior developer roles with project evidence and reviewed engineering habits.",
+      },
     ],
   },
   contact: {
