@@ -1,18 +1,3 @@
-export const contentGuardrails = [
-  "Do not mention visa subclass.",
-  "Do not mention PR goals.",
-  "Do not mention salary targets.",
-  "Do not mention failed units.",
-  "Do not mention lack of OpenReels users.",
-  "Do not mention inability to market OpenReels.",
-  "Do not mention sponsorship.",
-  "Do not mention OpenReels userbase.",
-  "Do not mention market traction.",
-  "Do not mention revenue.",
-  "Do not mention scale claims.",
-  "Do not invent or exaggerate metrics.",
-] as const;
-
 export const projectCategories = [
   "Full-stack",
   "Backend",
