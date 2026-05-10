@@ -2,7 +2,7 @@ import { portfolioData } from "@/lib/portfolio-data";
 import { SiteHeader } from "@/components/site-header";
 import { Code, ExternalLink } from "lucide-react";
 import Image from "next/image";
-import type { Project } from "@/lib/portfolio-data";
+import type { Project, SkillGroup } from "@/lib/portfolio-data";
 
 const actionClassNames = {
   primary:
@@ -12,11 +12,6 @@ const actionClassNames = {
 } as const;
 
 const shellSections = [
-  {
-    id: "skills",
-    title: "Skills",
-    description: "Capability groups will be presented here.",
-  },
   {
     id: "experience",
     title: "Experience",
@@ -33,6 +28,75 @@ const shellSections = [
     description: "Direct contact links will be presented here.",
   },
 ] as const;
+
+function SkillGroupCard({ group, index }: { group: SkillGroup; index: number }) {
+  return (
+    <article className="grid gap-5 border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm sm:p-6">
+      <div className="flex items-start gap-4">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-[var(--border)] bg-[var(--background)] text-sm font-semibold text-[var(--accent)]">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3 className="text-lg font-semibold tracking-normal text-[var(--foreground)]">
+            {group.title}
+          </h3>
+          <p className="mt-2 text-sm leading-6 text-[var(--muted)]">
+            {group.description}
+          </p>
+        </div>
+      </div>
+
+      <p className="border-l-2 border-[var(--accent)] pl-4 text-sm leading-6 text-[var(--muted)]">
+        {group.evidence}
+      </p>
+
+      <ul className="flex flex-wrap gap-2" aria-label={`${group.title} skills`}>
+        {group.skills.map((skill) => (
+          <li
+            key={skill}
+            className="rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-sm font-medium text-[var(--foreground)]"
+          >
+            {skill}
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}
+
+function SkillsSection() {
+  return (
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="scroll-mt-32 border-t border-[var(--border)]"
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-6 lg:px-8">
+        <p className="text-sm font-medium uppercase tracking-[0.16em] text-[var(--accent)]">
+          Skills
+        </p>
+        <h2
+          id="skills-heading"
+          className="mt-3 text-2xl font-semibold tracking-normal text-[var(--foreground)]"
+        >
+          Capability Map
+        </h2>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
+          Practical capabilities grouped by how they show up in software
+          delivery: fundamentals, application work, backend systems, applied
+          AI/ML, infrastructure, Linux workflows, and reviewed AI-assisted
+          engineering habits.
+        </p>
+
+        <div className="mt-8 grid gap-4 md:grid-cols-2">
+          {portfolioData.skills.map((group, index) => (
+            <SkillGroupCard key={group.title} group={group} index={index} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function ProjectCard({ project }: { project: Project }) {
   return (
@@ -262,6 +326,7 @@ export default function Home() {
         </section>
 
         <SelectedProjectsSection />
+        <SkillsSection />
 
         {shellSections.map((section) => (
           <section

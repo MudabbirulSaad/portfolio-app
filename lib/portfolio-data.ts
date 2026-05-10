@@ -69,6 +69,7 @@ export type Project = {
 export type SkillGroup = {
   title: string;
   description: string;
+  evidence: string;
   skills: string[];
 };
 
@@ -173,16 +174,22 @@ export const portfolioData = {
     {
       title: "Languages and Web",
       description: "Programming fundamentals and frontend application work.",
+      evidence:
+        "Used across App Router interfaces, typed React components, and project UI flows.",
       skills: ["TypeScript", "JavaScript", "Python", "React", "Next.js"],
     },
     {
       title: "Backend and Databases",
       description: "Server-side services, persistence, and data access.",
+      evidence:
+        "Applied through service boundaries, relational data, cache, queues, and API implementation.",
       skills: ["Node.js", "Express", "PostgreSQL", "Redis", "RabbitMQ"],
     },
     {
       title: "AI/ML",
       description: "Applied machine learning coursework and project workflows.",
+      evidence:
+        "Practiced through coursework involving preprocessing, evaluation, and written reporting.",
       skills: [
         "Python ML workflows",
         "Preprocessing",
@@ -194,17 +201,23 @@ export const portfolioData = {
     {
       title: "DevOps and Infrastructure",
       description: "Deployment, reverse proxy, and cloud service exposure.",
+      evidence:
+        "Used for deployed project infrastructure, media services, and reverse proxy setup.",
       skills: ["Nginx", "AWS S3", "AWS Rekognition", "Linux servers"],
     },
     {
       title: "Linux and Automation",
       description: "Practical command-line workflows and repeatable tooling.",
+      evidence:
+        "Used for local development, deployment support, repository work, and repeatable shell tasks.",
       skills: ["Bash", "Linux", "Git", "Automation scripts"],
     },
     {
       title: "AI-Assisted Engineering",
       description:
         "Spec-driven and test-aware workflow support with manual review.",
+      evidence:
+        "Used to clarify implementation slices, review changes, and iterate against explicit checks.",
       skills: [
         "Implementation planning",
         "Code review",
