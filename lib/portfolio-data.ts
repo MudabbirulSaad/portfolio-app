@@ -1,0 +1,294 @@
+export const contentGuardrails = [
+  "Do not mention visa subclass.",
+  "Do not mention PR goals.",
+  "Do not mention salary targets.",
+  "Do not mention failed units.",
+  "Do not mention lack of OpenReels users.",
+  "Do not mention inability to market OpenReels.",
+  "Do not mention sponsorship.",
+  "Do not mention OpenReels userbase.",
+  "Do not mention market traction.",
+  "Do not mention revenue.",
+  "Do not mention scale claims.",
+  "Do not invent or exaggerate metrics.",
+] as const;
+
+export const projectCategories = [
+  "Full-stack",
+  "Backend",
+  "AI/ML",
+  "Infrastructure",
+] as const;
+
+export type ProjectCategory = (typeof projectCategories)[number];
+
+export type NavigationItem = {
+  label: string;
+  href: `#${string}`;
+};
+
+export type HeroContent = {
+  name: string;
+  role: string;
+  summary: string;
+  availability: string;
+  chips: string[];
+  actions: {
+    label: string;
+    href: `#${string}`;
+    variant: "primary" | "secondary";
+  }[];
+};
+
+export type ProjectMetric = {
+  label: string;
+  value: string;
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type Project = {
+  title: string;
+  subtitle: string;
+  description: string;
+  category: ProjectCategory;
+  featured: boolean;
+  highlights: string[];
+  stack: string[];
+  liveUrl?: string;
+  githubUrl?: string;
+  metrics?: ProjectMetric[];
+  image?: ProjectImage;
+};
+
+export type SkillGroup = {
+  title: string;
+  description: string;
+  skills: string[];
+};
+
+export type ExperienceEntry = {
+  title: string;
+  organization: string;
+  timeframe: string;
+  summary: string;
+  highlights: string[];
+  stack?: string[];
+};
+
+export type EducationEntry = {
+  institution: string;
+  degree: string;
+  expectedGraduation: string;
+  highlights: string[];
+};
+
+export type AboutContent = {
+  paragraphs: string[];
+};
+
+export type ContactLink = {
+  label: string;
+  href: string;
+  value: string;
+};
+
+export type ContactContent = {
+  intro: string;
+  links: ContactLink[];
+  location: string;
+};
+
+export type PortfolioData = {
+  navigation: NavigationItem[];
+  hero: HeroContent;
+  projects: Project[];
+  skills: SkillGroup[];
+  experience: ExperienceEntry[];
+  education: EducationEntry[];
+  about: AboutContent;
+  contact: ContactContent;
+};
+
+export const portfolioData = {
+  navigation: [
+    { label: "Projects", href: "#projects" },
+    { label: "Skills", href: "#skills" },
+    { label: "Experience", href: "#experience" },
+    { label: "Education", href: "#education" },
+    { label: "Contact", href: "#contact" },
+  ],
+  hero: {
+    name: "Mudabbirul Saad",
+    role: "Software Developer with hands-on AI/ML experience",
+    summary:
+      "Software Development student at Swinburne University of Technology, graduating in 2027. I build full-stack applications, backend services, infrastructure, and applied AI/ML projects using Python, Node.js, TypeScript, and modern AI-assisted engineering workflows.",
+    availability:
+      "Available now for internship and part-time software roles, graduating in 2027, and open to graduate and junior developer opportunities across Australia.",
+    chips: [
+      "Open to internships & junior roles",
+      "Graduating 2027",
+      "Melbourne, Australia",
+      "Full-stack + AI/ML",
+    ],
+    actions: [
+      { label: "Inspect projects", href: "#projects", variant: "primary" },
+      { label: "Contact Mudabbirul", href: "#contact", variant: "secondary" },
+    ],
+  },
+  projects: [
+    {
+      title: "OpenReels",
+      subtitle: "Full-stack microservice video platform",
+      description:
+        "Production-deployed short-video platform built with Next.js, TypeScript, Express microservices, PostgreSQL, Redis, RabbitMQ, Socket.IO, AWS S3/Rekognition, and Nginx reverse proxy infrastructure.",
+      category: "Full-stack",
+      featured: true,
+      highlights: [
+        "Defined service boundaries for user, media, social, notification, moderation, analytics, and admin domains.",
+        "Built backend services with asynchronous workflows, realtime events, media storage, and moderation integration.",
+        "Deployed the application with Nginx reverse proxy infrastructure.",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Express microservices",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Socket.IO",
+        "AWS S3/Rekognition",
+        "Nginx reverse proxy infrastructure",
+      ],
+      liveUrl: "https://openreels.app",
+      githubUrl: "https://github.com/MudabbirulSaad/xmms",
+    },
+  ],
+  skills: [
+    {
+      title: "Languages and Web",
+      description: "Programming fundamentals and frontend application work.",
+      skills: ["TypeScript", "JavaScript", "Python", "React", "Next.js"],
+    },
+    {
+      title: "Backend and Databases",
+      description: "Server-side services, persistence, and data access.",
+      skills: ["Node.js", "Express", "PostgreSQL", "Redis", "RabbitMQ"],
+    },
+    {
+      title: "AI/ML",
+      description: "Applied machine learning coursework and project workflows.",
+      skills: [
+        "Python ML workflows",
+        "Preprocessing",
+        "Model evaluation",
+        "Sentiment analysis",
+        "Stock prediction",
+      ],
+    },
+    {
+      title: "DevOps and Infrastructure",
+      description: "Deployment, reverse proxy, and cloud service exposure.",
+      skills: ["Nginx", "AWS S3", "AWS Rekognition", "Linux servers"],
+    },
+    {
+      title: "Linux and Automation",
+      description: "Practical command-line workflows and repeatable tooling.",
+      skills: ["Bash", "Linux", "Git", "Automation scripts"],
+    },
+    {
+      title: "AI-Assisted Engineering",
+      description:
+        "Spec-driven and test-aware workflow support with manual review.",
+      skills: [
+        "Implementation planning",
+        "Code review",
+        "Refactoring support",
+        "Test-aware iteration",
+      ],
+    },
+  ],
+  experience: [
+    {
+      title: "Creator / Full-Stack Developer",
+      organization: "OpenReels",
+      timeframe: "Project experience",
+      summary:
+        "Built and deployed a full-stack short-video platform with microservice boundaries, realtime features, cloud media handling, and reverse proxy infrastructure.",
+      highlights: [
+        "Implemented application, backend service, database, cache, queue, realtime, storage, and moderation integration layers.",
+        "Separated user, media, social, notification, moderation, analytics, and admin responsibilities across service domains.",
+        "Used production deployment practices while keeping claims focused on software delivery and architecture.",
+      ],
+      stack: [
+        "Next.js",
+        "TypeScript",
+        "Express",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Socket.IO",
+        "AWS",
+        "Nginx",
+      ],
+    },
+    {
+      title: "Applied AI Coursework",
+      organization: "Swinburne University of Technology",
+      timeframe: "Bachelor of Computer Science",
+      summary:
+        "Completed AI core coursework with Distinction / High Distinction results, covering sentiment analysis, stock prediction, Python ML workflows, preprocessing, evaluation metrics, and reporting.",
+      highlights: [
+        "Built applied ML workflows using Python, preprocessing, model evaluation, and written reporting.",
+        "Completed sentiment analysis and stock prediction coursework.",
+        "Earned Distinction / High Distinction results in completed AI core units.",
+      ],
+      stack: ["Python", "Machine learning", "Data preprocessing", "Evaluation"],
+    },
+  ],
+  education: [
+    {
+      institution: "Swinburne University of Technology",
+      degree: "Bachelor of Computer Science in Software Development",
+      expectedGraduation: "2027",
+      highlights: [
+        "Completed AI core units with Distinction / High Distinction results.",
+        "Focused on software development with applied AI/ML coursework.",
+      ],
+    },
+  ],
+  about: {
+    paragraphs: [
+      "Mudabbirul is a software development student focused on full-stack applications, backend services, infrastructure, and applied AI/ML work.",
+      "His strongest project evidence is OpenReels, a production-deployed microservice video platform that demonstrates practical architecture, deployment, and integration experience.",
+      "He uses AI-assisted engineering as spec-driven and manually reviewed workflow support, with attention to implementation quality and test-aware iteration.",
+    ],
+  },
+  contact: {
+    intro:
+      "Direct contact links for software development internship, part-time, graduate, and junior opportunities.",
+    links: [
+      {
+        label: "Email Mudabbirul Saad",
+        href: "mailto:mudabbirulsaad@gmail.com",
+        value: "mudabbirulsaad@gmail.com",
+      },
+      {
+        label: "GitHub profile",
+        href: "https://github.com/mudabbirulsaad",
+        value: "github.com/mudabbirulsaad",
+      },
+      {
+        label: "LinkedIn profile",
+        href: "https://www.linkedin.com/in/mudabbirul-saad-b71a0a211/",
+        value: "linkedin.com/in/mudabbirul-saad-b71a0a211",
+      },
+    ],
+    location: "Melbourne, Australia",
+  },
+} satisfies PortfolioData;
