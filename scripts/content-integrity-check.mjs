@@ -74,7 +74,6 @@ for (const section of requiredSectionOrder) {
 ].forEach((snippet) => assertIncludes(dataSource, snippet));
 
 [
-  'href: "mailto:mudabbirulsaad@gmail.com"',
   'href: "https://github.com/mudabbirulsaad"',
   'href: "https://www.linkedin.com/in/mudabbirul-saad-b71a0a211/"',
   'liveUrl: "https://openreels.app"',

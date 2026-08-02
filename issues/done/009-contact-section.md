@@ -7,11 +7,10 @@ labels:
 
 ## What to build
 
-Build the complete Contact section using direct contact links only. Do not add a contact form. Include email, GitHub, LinkedIn, and Melbourne, Australia location.
+Build the complete Contact section using public professional-profile links only. Do not add a contact form or expose a personal email address. Include GitHub, LinkedIn, and Melbourne, Australia location.
 
 The direct links are:
 
-- Email: mudabbirulsaad@gmail.com
 - GitHub: https://github.com/mudabbirulsaad
 - LinkedIn: https://www.linkedin.com/in/mudabbirul-saad-b71a0a211/
 - Location: Melbourne, Australia
@@ -21,7 +20,7 @@ Strict content guardrails apply: do not mention visa subclass, PR goals, salary 
 ## Acceptance criteria
 
 - [ ] The Contact section renders from typed local data.
-- [ ] Email, GitHub, and LinkedIn links are present and correctly formed.
+- [ ] GitHub and LinkedIn links are present and correctly formed.
 - [ ] Location is shown as Melbourne, Australia.
 - [ ] No contact form, API route, server action, or database dependency is introduced.
 - [ ] Link labels are accessible and understandable without surrounding visual context.

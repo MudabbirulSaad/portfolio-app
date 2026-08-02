@@ -201,15 +201,9 @@ assert(
 ].forEach((contract) => assertIncludes(pageSource, contract));
 
 const contactLinks = portfolioData.contact?.links ?? [];
-const email = contactLinks.find((link) => link.href.startsWith("mailto:"));
 const github = contactLinks.find((link) => link.href.includes("github.com"));
 const linkedin = contactLinks.find((link) => link.href.includes("linkedin.com"));
 
-assert(
-  email?.href === "mailto:mudabbirulsaad@gmail.com" &&
-    email.value === "mudabbirulsaad@gmail.com",
-  "email contact link must be present and correctly formed",
-);
 assert(
   isHttpUrl(github?.href, "github.com") && isNonEmptyString(github.value),
   "GitHub contact link must be present and correctly formed",

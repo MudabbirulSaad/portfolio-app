@@ -320,11 +320,6 @@ export const portfolioData = {
       "Direct contact links for software development internship, part-time, graduate, and junior opportunities.",
     links: [
       {
-        label: "Email Mudabbirul Saad",
-        href: "mailto:mudabbirulsaad@gmail.com",
-        value: "mudabbirulsaad@gmail.com",
-      },
-      {
         label: "GitHub profile",
         href: "https://github.com/mudabbirulsaad",
         value: "github.com/mudabbirulsaad",
